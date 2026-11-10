@@ -9,15 +9,17 @@
         "spryker/kernel": "^3.30.0",
         "spryker/oauth": "^2.7.0",
         "spryker/oauth-extension": "^1.7.0",
-        "spryker/transfer": "^3.25.0"
+        "spryker/transfer": "^3.27.0"
     },
     "require-dev": {
         "spryker/code-sniffer": "*",
+        "spryker/propel": "*",
         "spryker/testify": "*"
     },
     "autoload": {
         "psr-4": {
-            "Spryker\\": "src/Spryker/"
+            "Spryker\\": "src/Spryker/",
+            "SprykerTest\\Zed\\OauthCodeFlow\\Helper\\": "tests/SprykerTest/Zed/OauthCodeFlow/_support/Helper/"
         }
     },
     "autoload-dev": {

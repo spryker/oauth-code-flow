@@ -15,4 +15,18 @@ use Generated\Shared\Transfer\AuthCodeTransfer;
 interface OauthCodeFlowRepositoryInterface
 {
     public function findAuthCodeByIdentifier(string $codeId): ?AuthCodeTransfer;
+
+    /**
+     * @param list<string> $identifiers
+     *
+     * @return list<\Generated\Shared\Transfer\OauthAuthorizationCodeTransfer>
+     */
+    public function getOauthAuthorizationCodesByIdentifiers(array $identifiers): array;
+
+    /**
+     * @param list<string> $clientIdentifiers
+     *
+     * @return list<string>
+     */
+    public function getOauthClientIdentifiers(array $clientIdentifiers): array;
 }

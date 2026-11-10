@@ -7,6 +7,8 @@
 
 namespace Spryker\Zed\OauthCodeFlow\Persistence;
 
+use Generated\Shared\Transfer\OauthAuthorizationCodeTransfer;
+use Orm\Zed\OauthCodeFlow\Persistence\SpyOauthCodeFlowAuthCode;
 use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
 
 /**
@@ -24,5 +26,23 @@ class OauthCodeFlowEntityManager extends AbstractEntityManager implements OauthC
         if ($oauthAuthCodeEntity !== null) {
             $oauthAuthCodeEntity->delete();
         }
+    }
+
+    public function createOauthAuthorizationCode(OauthAuthorizationCodeTransfer $oauthAuthorizationCodeTransfer): OauthAuthorizationCodeTransfer
+    {
+        $this->getFactory()
+            ->createAuthCodeMapper()
+            ->mapOauthAuthorizationCodeTransferToAuthCodeEntity($oauthAuthorizationCodeTransfer, new SpyOauthCodeFlowAuthCode())
+            ->save();
+
+        return $oauthAuthorizationCodeTransfer;
+    }
+
+    public function deleteOauthAuthorizationCodeByIdentifier(string $identifier): bool
+    {
+        return $this->getFactory()
+            ->createAuthCodeQuery()
+            ->filterByIdentifier($identifier)
+            ->delete() > 0;
     }
 }

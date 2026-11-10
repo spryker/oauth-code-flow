@@ -7,7 +7,13 @@
 
 namespace Spryker\Zed\OauthCodeFlow\Persistence;
 
+use Generated\Shared\Transfer\OauthAuthorizationCodeTransfer;
+
 interface OauthCodeFlowEntityManagerInterface
 {
     public function deleteAuthCodeByIdentifier(string $identifier): void;
+
+    public function createOauthAuthorizationCode(OauthAuthorizationCodeTransfer $oauthAuthorizationCodeTransfer): OauthAuthorizationCodeTransfer;
+
+    public function deleteOauthAuthorizationCodeByIdentifier(string $identifier): bool;
 }

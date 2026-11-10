@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\OauthCodeFlow\Persistence;
 
+use Orm\Zed\Oauth\Persistence\SpyOauthClientQuery;
 use Orm\Zed\OauthCodeFlow\Persistence\SpyOauthCodeFlowAuthCodeQuery;
 use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
 use Spryker\Zed\OauthCodeFlow\Persistence\Propel\Mapper\AuthCodeMapper;
@@ -21,6 +22,11 @@ class OauthCodeFlowPersistenceFactory extends AbstractPersistenceFactory
     public function createAuthCodeQuery(): SpyOauthCodeFlowAuthCodeQuery
     {
         return SpyOauthCodeFlowAuthCodeQuery::create();
+    }
+
+    public function createOauthClientQuery(): SpyOauthClientQuery
+    {
+        return SpyOauthClientQuery::create();
     }
 
     public function createAuthCodeMapper(): AuthCodeMapper

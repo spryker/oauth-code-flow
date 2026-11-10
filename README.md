@@ -4,6 +4,8 @@
 
 OauthCodeFlow module provides Authorization Code Flow which exchanges an Authorization Code for a token.
 
+It also issues authorization codes and consumes them exactly once. A code expires after a short time and can be consumed only once, so a second attempt to use it can be detected.
+
 ## Installation
 
 ```
