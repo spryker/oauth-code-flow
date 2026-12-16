@@ -25,6 +25,9 @@ use Spryker\Zed\Oauth\Business\Model\League\Repositories\RefreshTokenRepositoryI
 use Spryker\Zed\OauthCodeFlow\OauthCodeFlowConfig;
 use stdClass;
 
+/**
+ * @property \Spryker\Zed\Oauth\Business\Model\League\Repositories\ScopeRepositoryInterface $scopeRepository
+ */
 class AuthCodeGrantType extends AuthCodeGrant implements GrantTypeInterface
 {
     /**
@@ -46,16 +49,6 @@ class AuthCodeGrantType extends AuthCodeGrant implements GrantTypeInterface
      * @var \DateInterval
      */
     protected $authCodeTTL;
-
-    /**
-     * @var \Spryker\Zed\Oauth\Business\Model\League\Repositories\AccessTokenRepositoryInterface
-     */
-    protected $accessTokenRepository;
-
-    /**
-     * @var \Spryker\Zed\Oauth\Business\Model\League\Repositories\ScopeRepositoryInterface
-     */
-    protected $scopeRepository;
 
     /**
      * @var array<\League\OAuth2\Server\CodeChallengeVerifiers\CodeChallengeVerifierInterface>
